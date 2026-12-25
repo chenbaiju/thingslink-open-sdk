@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.thingslink</groupId>
+        <artifactId>thingslink-open-sdk</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>thingslink-open-sdk-core</artifactId>
+    <name>ThingsLink Open SDK Core</name>
+    <description>Pure Java 21 client for thingslink.io Open API, declarative Thing Model sync, command recovery, and HMAC Webhook verification.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.thingslink</groupId>
+            <artifactId>thingslink-open-sdk-openapi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>

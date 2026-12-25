@@ -1,0 +1,19 @@
+# ThingsLink Open SDK 示例配置（面向公网 thingslink.io SaaS）
+thingslink:
+  base-url: https://api.thingslink.io
+  api-key: ${THINGSLINK_API_KEY}
+  receiver:
+    # 主推默认：App MQTT 实时接收全部 6 大消息族（本地与内网开发零公网域名门槛）
+    app-mqtt:
+      enabled: true
+      auto-initialize-identity: true
+    # 可选：生产级高可靠业务开启公开 Webhook 5 头 HMAC-SHA256 验签 + 事务幂等 Inbox
+    webhook:
+      enabled: false
+      path: /api/webhooks/thingslink
+      subscription-scope: smart-meter-prod
+      current-key-id: k1
+      current-secret-base64: ${THINGSLINK_WEBHOOK_SECRET_K1:}
+      previous-key-id: k0
+      previous-secret-base64: ${THINGSLINK_WEBHOOK_SECRET_K0:}
+      async-dispatch: true

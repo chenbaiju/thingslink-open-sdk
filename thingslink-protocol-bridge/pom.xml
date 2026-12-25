@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.thingslink</groupId>
+        <artifactId>thingslink-open-sdk</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>thingslink-protocol-bridge</artifactId>
+    <packaging>pom</packaging>
+    <name>ThingsLink Protocol Bridge</name>
+    <description>Protocol bridge framework for onboarding legacy TCP, HTTP, and Modbus devices to thingslink.io SaaS.</description>
+
+    <modules>
+        <module>thingslink-bridge-spi</module>
+        <module>thingslink-bridge-core</module>
+        <module>thingslink-bridge-connectors</module>
+    </modules>
+</project>

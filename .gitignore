@@ -1,0 +1,22 @@
+# Maven 构建产物
+target/
+**/target/
+dependency-reduced-pom.xml
+
+# IDE 与编辑器工程文件
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# 操作系统与临时日志
+.DS_Store
+*.log
+*.tmp
+
+# 本地联调敏感环境变量（显式保留公开示例模板）
+*.env
+e2e-live.env
+!examples/e2e-live.env.example
