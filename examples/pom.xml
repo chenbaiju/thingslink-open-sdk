@@ -16,6 +16,8 @@
     <description>End-to-end onboarding examples for Thing Model sync, MQTT device reporting, real-time reception, and command dispatch.</description>
 
     <properties>
+        <!-- 示例代码构件由根 POM central-publishing-maven-plugin 的 <excludeArtifacts> 排除发布；
+             严禁对本末位模块设置 <skipPublishing>true</skipPublishing>，否则会导致整个多模块 Reactor 跳过远端上传。 -->
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 
@@ -42,22 +44,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <profiles>
-        <!-- 示例代码构件严禁推送至 Maven Central（与 maven.deploy.skip=true 双保险） -->
-        <profile>
-            <id>central-release</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.sonatype.central</groupId>
-                        <artifactId>central-publishing-maven-plugin</artifactId>
-                        <configuration>
-                            <skipPublishing>true</skipPublishing>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 </project>

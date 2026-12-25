@@ -29,7 +29,7 @@ Official open-source Java 21 / Spring Boot 4 SDK for **`thingslink.io` Cloud (Sa
 
 ### Step 2: Add Dependencies (Maven / Gradle)
 
-> Note: Before Maven Central synchronization is complete, you can install `1.0.0` to your local Maven repository from source by running `./mvnw clean install -DskipTests` in this repository.
+`1.0.0` is published on [Maven Central](https://central.sonatype.com/artifact/io.thingslink/thingslink-open-sdk-bom/1.0.0) and can be resolved directly without extra repository configuration.
 
 #### Maven
 
@@ -251,4 +251,5 @@ python3 -B scripts/verify-external-consumer-smoke.py
 
 - License: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - Platform: [https://thingslink.io](https://thingslink.io)
+- Maven Central: [io.thingslink:thingslink-open-sdk-bom](https://central.sonatype.com/artifact/io.thingslink/thingslink-open-sdk-bom/1.0.0)
 - GitHub Repository: [https://github.com/chenbaiju/thingslink-open-sdk](https://github.com/chenbaiju/thingslink-open-sdk)

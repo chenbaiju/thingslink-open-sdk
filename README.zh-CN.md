@@ -29,7 +29,7 @@
 
 ### 步骤 2：引入依赖（Maven / Gradle）
 
-> 注：在同步至 Maven Central 完成前，可先在本仓库根目录执行 `./mvnw clean install -DskipTests` 将 `1.0.0` 安装到本地 Maven 仓库使用。
+`1.0.0` 已正式发布至 [Maven Central](https://central.sonatype.com/artifact/io.thingslink/thingslink-open-sdk-bom/1.0.0)，无需配置额外私服仓库即可直接拉取。
 
 #### Maven
 
@@ -251,4 +251,5 @@ python3 -B scripts/verify-external-consumer-smoke.py
 
 - 开源协议：[Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - 官方平台：[https://thingslink.io](https://thingslink.io)
+- Maven Central：[io.thingslink:thingslink-open-sdk-bom](https://central.sonatype.com/artifact/io.thingslink/thingslink-open-sdk-bom/1.0.0)
 - GitHub 仓库：[https://github.com/chenbaiju/thingslink-open-sdk](https://github.com/chenbaiju/thingslink-open-sdk)

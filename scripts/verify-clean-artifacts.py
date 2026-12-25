@@ -10,7 +10,8 @@ ThingsLink Open SDK Maven Central 发布制品洁净与元数据合规守卫。
 5. Maven Central POM 元数据与发布边界合规：
    - 根 POM 与独立 BOM 均具备完整必填元数据（name/description/url/licenses/developers/scm）；
    - 全部子模块均具备非空 name/description，且版本号与根 POM、BOM 完全一致；
-   - examples/pom.xml 显式启用 maven.deploy.skip=true 与 skipPublishing=true 双保险；
+   - 根 POM 的 central-publishing-maven-plugin 显式通过 <excludeArtifacts> 排除 thingslink-open-sdk-examples；
+   - examples/pom.xml 保持 maven.deploy.skip=true 且绝不设置 skipPublishing=true（防止末位模块误中断整个 Reactor 远端上传）；
    - 所有非 test 作用域依赖中绝不含 org.testcontainers、org.postgresql 或 com.things.link。
 """
 
@@ -151,26 +152,44 @@ def check_poms(sdk_root: Path) -> tuple[int, list[str]]:
 
         _check_non_test_dependencies(el, rel, failures)
 
-    # 校验 examples/pom.xml 双保险跳过发布配置
+    # 校验根 POM central-publishing-maven-plugin 显式通过 <excludeArtifacts> 排除 thingslink-open-sdk-examples
+    examples_excluded_in_root = False
+    for plugin in root_el.findall(".//m:plugin", POM_NS):
+        if (
+            _text(plugin, "m:groupId") == "org.sonatype.central"
+            and _text(plugin, "m:artifactId") == "central-publishing-maven-plugin"
+        ):
+            excluded = {
+                (item.text or "").strip()
+                for item in plugin.findall("m:configuration/m:excludeArtifacts/m:excludeArtifact", POM_NS)
+            }
+            if "thingslink-open-sdk-examples" in excluded:
+                examples_excluded_in_root = True
+                break
+    if not examples_excluded_in_root:
+        failures.append(
+            "根 pom.xml 的 central-publishing-maven-plugin 必须配置 "
+            "<excludeArtifacts><excludeArtifact>thingslink-open-sdk-examples</excludeArtifact></excludeArtifacts>"
+        )
+
+    # 校验 examples/pom.xml 保持 maven.deploy.skip=true 且绝不设置 skipPublishing=true
     if not examples_pom_path.is_file():
         failures.append("缺少示例模块 POM: examples/pom.xml")
     else:
         ex_el = ET.parse(examples_pom_path).getroot()
         if _text(ex_el, "m:properties/m:maven.deploy.skip").lower() != "true":
             failures.append("examples/pom.xml 必须配置 <maven.deploy.skip>true</maven.deploy.skip>")
-        skip_publishing_found = False
         for plugin in ex_el.findall(".//m:plugin", POM_NS):
             if (
                 _text(plugin, "m:groupId") == "org.sonatype.central"
                 and _text(plugin, "m:artifactId") == "central-publishing-maven-plugin"
                 and _text(plugin, "m:configuration/m:skipPublishing").lower() == "true"
             ):
-                skip_publishing_found = True
+                failures.append(
+                    "examples/pom.xml 严禁设置 <skipPublishing>true</skipPublishing>"
+                    "（会导致 central-publishing-maven-plugin 跳过整个 Reactor 上传），应由根 POM <excludeArtifacts> 排除"
+                )
                 break
-        if not skip_publishing_found:
-            failures.append(
-                "examples/pom.xml 必须为 central-publishing-maven-plugin 配置 <skipPublishing>true</skipPublishing>"
-            )
 
     return len(pom_files), failures
 
