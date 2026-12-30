@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-面向 **`thingslink.io` 云平台（SaaS）** 的官方开源 Java 21 / Spring Boot 4 二次开发套件（Apache-2.0，Maven 坐标 `io.thingslink:thingslink-open-sdk-*`，独立仓库：[https://github.com/chenbaiju/thingslink-open-sdk](https://github.com/chenbaiju/thingslink-open-sdk)）。
+面向 **`thingslink.io` 云平台（SaaS）** 的官方开源 Java 21 / Spring Boot 4 二次开发套件（Apache-2.0，Maven 坐标 `io.thingslink:thingslink-open-sdk-*`，独立仓库：[https://github.com/thingslinkio/thingslink-open-sdk](https://github.com/thingslinkio/thingslink-open-sdk)）。
 
 ## 核心特性
 
@@ -252,4 +252,4 @@ python3 -B scripts/verify-external-consumer-smoke.py
 - 开源协议：[Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - 官方平台：[https://thingslink.io](https://thingslink.io)
 - Maven Central：[io.thingslink:thingslink-open-sdk-bom](https://central.sonatype.com/artifact/io.thingslink/thingslink-open-sdk-bom/1.0.0)
-- GitHub 仓库：[https://github.com/chenbaiju/thingslink-open-sdk](https://github.com/chenbaiju/thingslink-open-sdk)
+- GitHub 仓库：[https://github.com/thingslinkio/thingslink-open-sdk](https://github.com/thingslinkio/thingslink-open-sdk)

@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Official open-source Java 21 / Spring Boot 4 SDK for **`thingslink.io` Cloud (SaaS)** (Apache-2.0, Maven coordinates `io.thingslink:thingslink-open-sdk-*`, repository: [https://github.com/chenbaiju/thingslink-open-sdk](https://github.com/chenbaiju/thingslink-open-sdk)).
+Official open-source Java 21 / Spring Boot 4 SDK for **`thingslink.io` Cloud (SaaS)** (Apache-2.0, Maven coordinates `io.thingslink:thingslink-open-sdk-*`, repository: [https://github.com/thingslinkio/thingslink-open-sdk](https://github.com/thingslinkio/thingslink-open-sdk)).
 
 ## Core Capabilities
 
@@ -252,4 +252,4 @@ python3 -B scripts/verify-external-consumer-smoke.py
 - License: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - Platform: [https://thingslink.io](https://thingslink.io)
 - Maven Central: [io.thingslink:thingslink-open-sdk-bom](https://central.sonatype.com/artifact/io.thingslink/thingslink-open-sdk-bom/1.0.0)
-- GitHub Repository: [https://github.com/chenbaiju/thingslink-open-sdk](https://github.com/chenbaiju/thingslink-open-sdk)
+- GitHub Repository: [https://github.com/thingslinkio/thingslink-open-sdk](https://github.com/thingslinkio/thingslink-open-sdk)
